@@ -1,0 +1,12 @@
+{
+  "name": "trafficmonitor-claude-web-helper",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Claude web session helper for ClaudeUsagePlugin",
+  "scripts": {
+    "login": "node index.mjs login",
+    "once": "node index.mjs once",
+    "watch": "node index.mjs watch"
+  }
+}

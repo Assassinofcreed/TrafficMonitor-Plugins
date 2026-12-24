@@ -44,7 +44,18 @@ foreach ($platform in $platforms) {
         throw "Plugin build failed for $platform."
     }
 
+    & $msbuild (Join-Path $root 'AntigravityQuota.vcxproj') /m /p:Configuration=Release /p:Platform=$platform /v:minimal
+    if ($LASTEXITCODE) { throw "Gemini build failed for $platform." }
+
+    & $msbuild (Join-Path $root 'AIUsage\ClaudeUsagePlugin.sln') /m /p:Configuration=Release /p:Platform=$platform /v:minimal
+    if ($LASTEXITCODE) { throw "AI Usage build failed for $platform." }
+
     if (-not $SkipTests) {
+        & $msbuild (Join-Path $root 'GeminiQuotaLimitTests.vcxproj') /m /p:Configuration=Release /p:Platform=$platform /v:minimal
+        if ($LASTEXITCODE) { throw "Gemini test build failed for $platform." }
+        & (Join-Path $root "build\tests\$platform\GeminiQuotaLimitTests.exe")
+        if ($LASTEXITCODE) { throw "Gemini tests failed for $platform." }
+
         & $msbuild (Join-Path $root 'DiskSpaceSmokeTest.vcxproj') /m /restore /p:Configuration=Release /p:Platform=$platform /v:minimal
         if ($LASTEXITCODE -ne 0) {
             throw "Smoke-test build failed for $platform."
@@ -60,4 +71,3 @@ foreach ($platform in $platforms) {
 }
 
 Write-Host 'Build completed successfully.'
-
