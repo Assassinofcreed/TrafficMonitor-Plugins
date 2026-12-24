@@ -1,0 +1,14 @@
+/build/
+/dist/
+/.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.obj
+*.exe
+*.dll
+/tests/fixtures/
+/reference-assemblies/
+/TrafficMonitor-auto-contrast-src/
+
