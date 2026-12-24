@@ -1,5 +1,7 @@
 # TrafficMonitor Plugins
 
+**简体中文** | [English](README.en.md)
+
 在 [TrafficMonitor](https://github.com/zhongyang219/TrafficMonitor) 任务栏窗口查看 **Codex、Gemini、Claude 的 5 小时和 7 天额度**，以及 C、D 盘剩余空间。三个插件可以按需安装。
 
 [下载 x64](https://github.com/Assassinofcreed/TrafficMonitor-Plugins/releases/latest/download/TrafficMonitor-Plugins-x64.zip) · [下载 x86](https://github.com/Assassinofcreed/TrafficMonitor-Plugins/releases/latest/download/TrafficMonitor-Plugins-x86.zip) · [全部版本](https://github.com/Assassinofcreed/TrafficMonitor-Plugins/releases)

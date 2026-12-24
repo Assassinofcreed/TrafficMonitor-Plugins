@@ -10,7 +10,7 @@ foreach ($arch in 'x64','x86') {
     $platform = if ($arch -eq 'x64') { 'x64' } else { 'Win32' }
     $ai = if ($arch -eq 'x64') { 'AIUsage/build/x64/Release/plugins' } else { 'AIUsage/build/Release/plugins' }
     $files = [ordered]@{}
-    foreach ($doc in 'README.md','LICENSE','LICENSE-TrafficMonitor','THIRD_PARTY_NOTICES.md','AIUsage/LICENSE','AIUsage/NOTICE.md','AIUsage/PRIVACY.md') {
+    foreach ($doc in 'README.md','README.en.md','LICENSE','LICENSE-TrafficMonitor','THIRD_PARTY_NOTICES.md','AIUsage/LICENSE','AIUsage/NOTICE.md','AIUsage/PRIVACY.md') {
         $files[$doc] = $doc
     }
     foreach ($dll in 'DiskSpace.dll','AntigravityQuota.dll') {
